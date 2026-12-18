@@ -970,7 +970,7 @@ html,body{margin:0;height:100%;font:14px/1.4 system-ui,"Segoe UI",Roboto,Arial,s
 #red-navn{width:100%;box-sizing:border-box;padding:7px 9px;border:1px solid #cfd6e0;border-radius:8px;font-size:14px}
 .smaa{font-size:12px;color:#5b6576;margin:6px 0 0} .smaa.feil{color:#b42318}
 .lenke{border:0;background:none;color:#b42318;font-size:12px;cursor:pointer;padding:6px 0 0;text-decoration:underline}
-.skyggeover{mix-blend-mode:multiply}</style></head><body>
+.tidpar{margin-top:8px;font-size:13px;color:#3d4657}.tidpar summary{cursor:pointer;color:#0b3a8f}.tidpar label{display:flex;justify-content:space-between;align-items:center;margin:6px 0}.tidpar input{width:64px;padding:3px 5px;border:1px solid #b9c2cf;border-radius:6px;font:inherit}.tidpar p{font-size:12px;color:#5b6576;margin:6px 0}.skyggeover{mix-blend-mode:multiply}</style></head><body>
 <div id="kart"></div>
 
 <button class="knapp" id="sok" title="Søk etter rute" aria-label="Søk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
@@ -1000,7 +1000,12 @@ html,body{margin:0;height:100%;font:14px/1.4 system-ui,"Segoe UI",Roboto,Arial,s
  <div class="felt"><label>Snøskredregion</label><div class="chips" data-f="omrade" id="omradechips"></div></div>
  <div class="felt"><label>Lengde start–topp</label><div class="chips" data-f="lengde"><button data-v="0-3">Under 3 km</button><button data-v="3-6">3–6 km</button><button data-v="6-999">Over 6 km</button></div></div>
  <div class="felt"><label>Høydemeter</label><div class="chips" data-f="hm"><button data-v="0-800">Under 800 m</button><button data-v="800-1100">800–1100 m</button><button data-v="1100-1400">1100–1400 m</button><button data-v="1400-9999">Over 1400 m</button></div></div>
- <div class="felt"><label>Estimert tid tur–retur</label><div class="chips" data-f="tid"><button data-v="0-4">Under 4 t</button><button data-v="4-5">4–5 t</button><button data-v="5-6">5–6 t</button><button data-v="6-99">Over 6 t</button></div></div>
+ <div class="felt"><label>Estimert tid opp (start–topp)</label><div class="chips" data-f="tid"><button data-v="0-3">Under 3 t</button><button data-v="3-4">3–4 t</button><button data-v="4-5">4–5 t</button><button data-v="5-99">Over 5 t</button></div>
+ <details class="tidpar"><summary>Juster tidsberegningen</summary>
+  <label>Fart i flatt terreng <span><input type="number" id="par-km" min="1" max="10" step="0.5" value="4"> km/t</span></label>
+  <label>Stigning <span><input type="number" id="par-hm" min="100" max="1000" step="25" value="400"> hm/t</span></label>
+  <p>Tid opp = km ÷ fart + høydemeter ÷ stigning. Standard (4 km/t og 400 hm/t) tilsvarer SAC-metoden med 4 innsatskilometer i timen. Pauser er ikke med.</p>
+  <button type="button" id="par-std" class="lenke" style="color:#0b3a8f">Tilbake til standard</button></details></div>
  <div class="felt"><label>Visning</label><div class="chips" data-f="varianter"><button data-v="skjul">Skjul alternative nedkjøringer</button><button data-v="navnlos">Skjul ruter uten navn</button></div></div>
  <div class="chips"><button id="nullstill">Nullstill</button></div></div>
 
@@ -1020,7 +1025,7 @@ html,body{margin:0;height:100%;font:14px/1.4 system-ui,"Segoe UI",Roboto,Arial,s
  <p>Linjene er bearbeidet: nesten parallelle spor innenfor ca. 100 m er slått sammen til én trasé. Hver tur er én sammenhengende linje fra startpunkt til topp, og samme linje brukes opp og ned. Turer til samme topp fra ulike startpunkt er egne turer. Der turer deler trasé, ligger linjene oppå hverandre.</p>
  <p>Stiplede linjer er alternative nedkjøringer fra toppen, lagt inn som egne objekter. Når en tur velges, vises nedkjøringene fra samme topp i oransje.</p>
  <p>Topphøyde (der Fri Flyt ikke oppgir den), høydemeter og fallhøyde er beregnet fra Kartverkets høydemodell (DTM).</p>
- <p>Estimert tid tur–retur er et grovt anslag uten pauser: oppstigning med 4 «innsatskilometer» i timen, der innsatskilometer = km + høydemeter/100 (SAC-metoden), og nedkjøring med 25 % av oppstigningstiden. Spor, føre, vær og form kan gi store avvik.</p>
+ <p>Estimert tid gjelder bare oppstigning fra start til topp, uten pauser: km ÷ fart + høydemeter ÷ stigning. Standard er 4 km/t og 400 hm/t, som tilsvarer SAC-metoden (4 innsatskilometer i timen, der innsatskilometer = km + høydemeter/100). Parametrene kan endres under Filter. Spor, føre, vær og form kan gi store avvik.</p>
  <p>Rutedata og turbeskrivelser © Fri Flyt.</p>
  <p>Blyant-knappen til venstre åpner redigering: tegn nye linjer, flytt punkter, slå sammen eller slett linjer og ruter. Eksport gir GeoJSON eller GPX med endringene.</p>
  <p>Rutene sier ingenting om skredfare. Sjekk varsom.no før tur.</p>
@@ -1032,7 +1037,7 @@ html,body{margin:0;height:100%;font:14px/1.4 system-ui,"Segoe UI",Roboto,Arial,s
  <div><i style="background:#ff5500"></i>40–45°</div><div><i style="background:#e60000"></i>45–50°</div><div><i style="background:#730000"></i>&gt; 50°</div>
  <small>Kilde: NVE</small></div>
 <div id="kort" hidden><button class="lukk" id="kortlukk">×</button><h3 id="k-navn"></h3><div class="omr" id="k-omr"></div>
- <div class="tall"><div id="k-toppd"><b id="k-topp"></b>Topp</div><div id="k-hmd"><b id="k-hm"></b><span id="k-hml">Høydemeter</span></div><div><b id="k-lengde"></b><span id="k-ll">Start–topp</span></div><div id="k-tidd"><b id="k-tid"></b>Est. tid</div><div id="k-vard"><b id="k-var"></b>Alt. nedkjøringer</div></div>
+ <div class="tall"><div id="k-toppd"><b id="k-topp"></b>Topp</div><div id="k-hmd"><b id="k-hm"></b><span id="k-hml">Høydemeter</span></div><div><b id="k-lengde"></b><span id="k-ll">Start–topp</span></div><div id="k-tidd"><b id="k-tid"></b>Tid opp (est.)</div><div id="k-vard"><b id="k-var"></b>Alt. nedkjøringer</div></div>
  <p class="merknad"><a id="k-url" href="#" target="_blank" rel="noopener">Turbeskrivelse hos Fri Flyt ↗</a><span id="k-ingen">Ingen turbeskrivelse koblet til ruta.</span><span id="k-andre"></span></p></div>
 
 <script>/* @preserve
@@ -1178,9 +1183,10 @@ const F={lengde:new Set(),hm:new Set(),tid:new Set(),topp:new Set(),omrade:new S
 const omrchips=document.getElementById('omradechips');
 [...new Set(RUTER.map(r=>r.omrade))].sort((a,b)=>a.localeCompare(b,'nb')).forEach(o=>{const b=document.createElement('button');b.dataset.v=o;b.textContent=o;omrchips.appendChild(b)});
 const iInt=(v,x)=>{const [a,b]=v.split('-').map(Number);return x>=a&&x<b};
-// estimert tid tur–retur (timer): oppstigning etter SAC sine «Leistungskilometer» (km + hm/100) med 4 per time,
-// pluss 25 % av oppstigningstiden for nedkjøring. Uten pauser.
-function tid(r){if(!r.hm||!r.lengde_km)return null;return (r.lengde_km+r.hm/100)/4*1.25}
+// estimert tid opp (timer): km/fart + hm/stigning. Standard 4 km/t og 400 hm/t (= SAC: (km + hm/100)/4). Uten pauser.
+const PAR={km:4,hm:400};
+try{const p=JSON.parse(localStorage.getItem('skiruter.tidpar')||'null');if(p&&p.km>0&&p.hm>0)Object.assign(PAR,p)}catch(e){}
+function tid(r){if(!r.hm||!r.lengde_km)return null;return r.lengde_km/PAR.km+r.hm/PAR.hm}
 function fmtTid(t){const m=Math.round(t*4)*15;return Math.floor(m/60)+' t'+(m%60?' '+(m%60)+' min':'')}
 function hmTidOk(r){
  if(F.hm.size&&!(r.hm&&[...F.hm].some(v=>iInt(v,r.hm))))return false;
@@ -1203,6 +1209,12 @@ document.querySelectorAll('[data-f]').forEach(gr=>gr.addEventListener('click',e=
  const s=F[gr.dataset.f];s.has(b.dataset.v)?s.delete(b.dataset.v):s.add(b.dataset.v);b.classList.toggle('pa');brukFilter()}));
 document.getElementById('nullstill').onclick=()=>{Object.values(F).forEach(s=>s.clear());document.querySelectorAll('.chips button.pa').forEach(b=>b.classList.remove('pa'));brukFilter()};
 
+function settPar(){const k=parseFloat(document.getElementById('par-km').value),h=parseFloat(document.getElementById('par-hm').value);
+ if(k>0&&h>0){PAR.km=k;PAR.hm=h;try{localStorage.setItem('skiruter.tidpar',JSON.stringify(PAR))}catch(e){}}
+ brukFilter(); if(valgt)oppdaterKort()}
+document.getElementById('par-km').value=PAR.km; document.getElementById('par-hm').value=PAR.hm;
+document.getElementById('par-km').oninput=settPar; document.getElementById('par-hm').oninput=settPar;
+document.getElementById('par-std').onclick=()=>{document.getElementById('par-km').value=4;document.getElementById('par-hm').value=400;settPar()};
 aktive().forEach(tegn); sok();
 const alle=L.featureGroup(Object.values(lag)); kart.fitBounds(alle.getBounds(),{padding:[30,30]});
 
