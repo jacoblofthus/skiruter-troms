@@ -960,7 +960,7 @@ html,body{margin:0;height:100%;font:14px/1.4 system-ui,"Segoe UI",Roboto,Arial,s
 #tegn[hidden]{display:none} #tegn i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}
 #tegn small{color:#5b6576}
 @media (max-width:600px){.panel{left:12px;right:12px;width:auto;top:120px}#kort{width:calc(100% - 24px);bottom:72px}}
-.knapp.pa{background:var(--bla);color:#fff} #red{top:240px;left:12px}
+.knapp.pa{background:var(--bla);color:#fff} #red{top:240px;left:12px} #chat{top:292px;left:12px}
 #p-red{width:300px} #p-red .hint{font-size:13px;color:#3d4657;background:#f3f6fa;border-radius:8px;padding:7px 9px;margin:0 0 8px}
 .rk{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
 .rk button{border:1px solid #b9c2cf;background:#fff;color:#1d2433;border-radius:8px;padding:7px 8px;cursor:pointer;font-size:13px;font-weight:500;text-align:left;font-family:inherit}
@@ -970,7 +970,12 @@ html,body{margin:0;height:100%;font:14px/1.4 system-ui,"Segoe UI",Roboto,Arial,s
 #red-navn{width:100%;box-sizing:border-box;padding:7px 9px;border:1px solid #cfd6e0;border-radius:8px;font-size:14px}
 .smaa{font-size:12px;color:#5b6576;margin:6px 0 0} .smaa.feil{color:#b42318}
 .lenke{border:0;background:none;color:#b42318;font-size:12px;cursor:pointer;padding:6px 0 0;text-decoration:underline}
-.tidpar{margin-top:8px;font-size:13px;color:#3d4657}.tidpar summary{cursor:pointer;color:#0b3a8f}.tidpar label{display:flex;justify-content:space-between;align-items:center;margin:6px 0}.tidpar input{width:64px;padding:3px 5px;border:1px solid #b9c2cf;border-radius:6px;font:inherit}.tidpar p{font-size:12px;color:#5b6576;margin:6px 0}.skyggeover{mix-blend-mode:multiply}</style></head><body>
+.tidpar{margin-top:8px;font-size:13px;color:#3d4657}.tidpar summary{cursor:pointer;color:#0b3a8f}.tidpar label{display:flex;justify-content:space-between;align-items:center;margin:6px 0}.tidpar input{width:64px;padding:3px 5px;border:1px solid #b9c2cf;border-radius:6px;font:inherit}.tidpar p{font-size:12px;color:#5b6576;margin:6px 0}.cm{padding:8px 10px;border-radius:10px;margin:6px 0;font-size:13px;line-height:1.4;max-width:92%}
+.cm.bot{background:#f3f6fa;color:#1d2433}.cm.meg{background:var(--bla);color:#fff;margin-left:auto}
+#chatlogg{max-height:46vh;overflow:auto;display:flex;flex-direction:column}
+#chatform{display:flex;gap:6px;margin-top:8px}#chatinn{flex:1;padding:8px 10px;border:1px solid #b9c2cf;border-radius:8px;font:inherit;font-size:14px}
+#chatform button{border:0;background:var(--bla);color:#fff;border-radius:8px;padding:0 12px;font:inherit;cursor:pointer}
+.cm ol{margin:6px 0 0;padding-left:18px}.cm li{cursor:pointer;margin:3px 0}.cm li:hover{text-decoration:underline}.cm li span{color:#5b6576}.skyggeover{mix-blend-mode:multiply}</style></head><body>
 <div id="kart"></div>
 
 <button class="knapp" id="sok" title="Søk etter rute" aria-label="Søk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
@@ -980,6 +985,12 @@ html,body{margin:0;height:100%;font:14px/1.4 system-ui,"Segoe UI",Roboto,Arial,s
 <button class="knapp" id="lagknapp" title="Kartlag" aria-label="Kartlag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg></button>
 
 <button class="knapp" id="red" title="Rediger ruter" aria-label="Rediger ruter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></button>
+<button class="knapp" id="chat" title="Spør om turer" aria-label="Spør om turer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></button>
+<div class="panel" id="p-chat" hidden><button class="lukk" data-lukk>×</button><h2>Spør om turer</h2>
+ <div id="chatlogg" aria-live="polite"><div class="cm bot">Beskriv turen du vil gå, for eksempel «over 1000 høydemeter og 5–6 timer opp» eller «korte turer i Lyngen under 3 timer». Turene som passer, markeres i kartet.</div></div>
+ <form id="chatform"><input id="chatinn" placeholder="Skriv hva du ønsker …" autocomplete="off"><button type="submit">Send</button></form>
+ <button type="button" id="chatnull" class="lenke" style="color:#0b3a8f" hidden>Fjern utvalget og vis alle turer</button>
+ <p class="smaa" id="chatmodus"></p></div>
 <div class="panel" id="p-red" hidden><button class="lukk" data-lukk>×</button><h2>Rediger ruter</h2>
  <p class="hint" id="red-hint"></p>
  <div class="rk"><button id="rb-opp">+ Ny tur</button><button id="rb-ned">+ Ny nedkjøring</button>
@@ -1155,10 +1166,11 @@ document.getElementById('kortlukk').onclick=fravelg;
 document.getElementById('inn').onclick=()=>kart.zoomIn(); document.getElementById('ut').onclick=()=>kart.zoomOut();
 
 // paneler
-const paneler={sok:'p-sok',filter:'p-filter',lagknapp:'p-lag',info:'p-info',red:'p-red'};
+const paneler={sok:'p-sok',filter:'p-filter',lagknapp:'p-lag',info:'p-info',red:'p-red',chat:'p-chat'};
 function vis(id){Object.values(paneler).forEach(p=>{const el=document.getElementById(p);el.hidden=p===id?!el.hidden:true});
  settRed(!document.getElementById('p-red').hidden);
- if(id==='p-sok'&&!document.getElementById(id).hidden)document.getElementById('sokefelt').focus()}
+ if(id==='p-sok'&&!document.getElementById(id).hidden)document.getElementById('sokefelt').focus();
+ if(id==='p-chat'&&!document.getElementById(id).hidden)document.getElementById('chatinn').focus()}
 Object.entries(paneler).forEach(([k,p])=>document.getElementById(k).onclick=()=>vis(p));
 document.querySelectorAll('[data-lukk]').forEach(b=>b.onclick=()=>{b.parentElement.hidden=true;if(b.parentElement.id==='p-red')settRed(false)});
 document.addEventListener('keydown',e=>{
@@ -1179,6 +1191,7 @@ function sok(){const q=sf.value.trim().toLowerCase();treff.innerHTML='';
 sf.oninput=sok;
 
 // filter
+let UTVALG=null; // id-er for turer valgt i chatten
 const F={lengde:new Set(),hm:new Set(),tid:new Set(),topp:new Set(),omrade:new Set(),varianter:new Set()};
 const omrchips=document.getElementById('omradechips');
 [...new Set(RUTER.map(r=>r.omrade))].sort((a,b)=>a.localeCompare(b,'nb')).forEach(o=>{const b=document.createElement('button');b.dataset.v=o;b.textContent=o;omrchips.appendChild(b)});
@@ -1194,6 +1207,7 @@ function hmTidOk(r){
  return true}
 function synlig(r){
  if(red&&r.id===valgt)return true;
+ if(UTVALG){if(r.type==='ned'){if(!(r.turer||[]).some(i=>UTVALG.has(i)))return false}else if(!UTVALG.has(r.id))return false}
  if(F.hm.size||F.tid.size){
   if(r.type==='ned'){const tt=(r.turer||[]).map(i=>T[i]).filter(t=>t&&!t.slettet);if(tt.length&&!tt.some(hmTidOk))return false}
   else if(!hmTidOk(r))return false}
@@ -1204,10 +1218,10 @@ function brukFilter(){
  aktive().forEach(r=>{const g=lag[r.id];if(!g)return;const vis=synlig(r);
   if(vis&&!kart.hasLayer(g))g.addTo(kart); if(!vis&&kart.hasLayer(g)){g.remove();if(valgt===r.id)fravelg()}
   farge(r.id,valgt===r.id?AKTIV:BLA)});
- const n=Object.values(F).reduce((s,x)=>s+x.size,0); const m=document.querySelector('#filter .merke'); m.textContent=n; m.hidden=!n; sok()}
+ const n=Object.values(F).reduce((s,x)=>s+x.size,0)+(UTVALG?1:0); const m=document.querySelector('#filter .merke'); m.textContent=n; m.hidden=!n; sok()}
 document.querySelectorAll('[data-f]').forEach(gr=>gr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  const s=F[gr.dataset.f];s.has(b.dataset.v)?s.delete(b.dataset.v):s.add(b.dataset.v);b.classList.toggle('pa');brukFilter()}));
-document.getElementById('nullstill').onclick=()=>{Object.values(F).forEach(s=>s.clear());document.querySelectorAll('.chips button.pa').forEach(b=>b.classList.remove('pa'));brukFilter()};
+document.getElementById('nullstill').onclick=()=>{Object.values(F).forEach(s=>s.clear());UTVALG=null;document.getElementById('chatnull').hidden=true;document.querySelectorAll('.chips button.pa').forEach(b=>b.classList.remove('pa'));brukFilter()};
 
 function settPar(){const k=parseFloat(document.getElementById('par-km').value),h=parseFloat(document.getElementById('par-hm').value);
  if(k>0&&h>0){PAR.km=k;PAR.hm=h;try{localStorage.setItem('skiruter.tidpar',JSON.stringify(PAR))}catch(e){}}
@@ -1428,6 +1442,81 @@ async function skriv(id){
  }catch(e){status('Kunne ikke lagre: '+(e&&(e.message||e.code)||e),true)}}
 function bruk(id,json){try{const r=JSON.parse(json);r.id=id;r.omrade=r.omrade||r.region;T[id]=r;tegn(r)}catch(e){}}
 function lastLokalt(){try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(LS))bruk(k.slice(LS.length),localStorage.getItem(k))}}catch(e){}}
+// ---- chat: tolk ønsket og velg turer ----
+const REGIONER=[...new Set(RUTER.map(r=>r.omrade))];
+function tall(x){return parseFloat(String(x).replace(',','.'))}
+function tolkLokalt(tekst){
+ const t=tekst.toLowerCase().replace(/–|—/g,'-'), K={};
+ const re=/(mellom|over|mer enn|minst|fra|under|mindre enn|maks(?:imalt|imum)?|høyst|opptil|inntil|kortere enn|lengre enn|rundt|ca\.?|cirka|omtrent|om lag)?\s*(\d+(?:[.,]\d+)?)\s*(?:(?:-|til|og)\s*(\d+(?:[.,]\d+)?))?\s*(høydemeter|høgdemeter|hm|moh\.?|meter over havet|meter|m|kilometer|km|timer|time|tim|t|h)(?![a-zæøå])/g;
+ let m;
+ while((m=re.exec(t))){
+  const ord=(m[1]||'').trim(), a=tall(m[2]), b=m[3]!==undefined?tall(m[3]):null, e=m[4];
+  const foran=t.slice(Math.max(0,m.index-25),m.index);
+  const felt=/^(timer|time|tim|t|h)$/.test(e)?'tid':/^(kilometer|km)$/.test(e)?'km':/^(høydemeter|høgdemeter|hm)$/.test(e)?'hm':(/moh|over havet/.test(e)||/(topp(en)?|toppunkt|høyde på toppen|topphøyde)( er| på| som er)?\s*$/.test(foran))?'topp':'hm';
+  let lo=null,hi=null;
+  if(b!==null){lo=Math.min(a,b);hi=Math.max(a,b)}
+  else if(/^(over|mer enn|minst|fra|lengre enn)$/.test(ord)){lo=a}
+  else if(/^(under|mindre enn|maks|maksimalt|maksimum|høyst|opptil|inntil|kortere enn)$/.test(ord)){hi=a}
+  else{const d=felt==='tid'?0.5:a*0.1;lo=a-d;hi=a+d}
+  K[felt]={min:lo,max:hi};
+ }
+ if(!K.tid){if(/\b(kort|korte|kjapp|rask)\b/.test(t))K.tid={min:null,max:3};else if(/\b(lang|lange|langtur)\b/.test(t))K.tid={min:5,max:null}}
+ const reg=REGIONER.filter(r=>t.includes(r.toLowerCase()));
+ if(reg.length)K.regioner=reg;
+ const nv=aktive().filter(r=>r.type==='tur').map(r=>basisNavn(r.navn).replace(/ \(.*\)$/,'')).filter(n=>n.length>3&&!/^topp \d+$/i.test(n)&&t.includes(n.toLowerCase()));
+ if(nv.length)K.navn=[...new Set(nv)];
+ return K}
+async function tolkClaude(tekst){
+ const c=window.claude; if(!c||typeof c.use!=='function')return null;
+ let s=null; try{s=await c.use('sample')}catch(e){} if(!s)return null;
+ const prompt='Du tolker ønsker om toppturer på ski i Troms. Svar KUN med JSON etter dette skjemaet:\n'+
+ '{"hm":{"min":tall|null,"max":tall|null}|null,"tid":{"min":tall|null,"max":tall|null}|null,"km":{"min":tall|null,"max":tall|null}|null,"topp":{"min":tall|null,"max":tall|null}|null,"regioner":[tekst]|null,"navn":[tekst]|null}\n'+
+ 'hm = høydemeter fra start til topp. tid = estimert tid OPP i timer. km = lengde start–topp. topp = topphøyde i moh. '+
+ 'regioner kan bare være: '+REGIONER.join(', ')+'. navn = fjellnavn brukeren nevner. «rundt/ca. X» betyr ±10 % (tid ±0,5 t). '+
+ '«kort tur» = tid max 3, «lang tur» = tid min 5, med mindre brukeren sier noe annet. Sett null for alt brukeren ikke nevner. Ikke finn på krav.\n'+
+ 'Ønsket: «'+tekst+'»';
+ try{const v=await s.json(prompt,{modelTier:'quick'}); return v&&typeof v==='object'?v:null}catch(e){return null}}
+function rensK(K){const o={};['hm','tid','km','topp'].forEach(f=>{const x=K&&K[f];if(x&&typeof x==='object'){
+  const mi=x.min===null||x.min===undefined?null:tall(x.min),ma=x.max===null||x.max===undefined?null:tall(x.max);
+  const ok=v=>v!==null&&isFinite(v);if(ok(mi)||ok(ma))o[f]={min:ok(mi)?mi:null,max:ok(ma)?ma:null}}});
+ if(K&&Array.isArray(K.regioner)){const r=K.regioner.filter(x=>REGIONER.includes(x));if(r.length)o.regioner=r}
+ if(K&&Array.isArray(K.navn)){const n=K.navn.filter(x=>typeof x==='string'&&x.trim().length>2);if(n.length)o.navn=n}
+ return o}
+function iIntervall(x,iv){return x!==null&&x!==undefined&&(iv.min===null||x>=iv.min)&&(iv.max===null||x<=iv.max)}
+function velgTurer(K){
+ return aktive().filter(r=>r.type==='tur').filter(r=>{
+  if(K.hm&&!iIntervall(r.hm,K.hm))return false;
+  if(K.tid&&!iIntervall(tid(r),K.tid))return false;
+  if(K.km&&!iIntervall(r.lengde_km,K.km))return false;
+  if(K.topp&&!iIntervall(r.topp,K.topp))return false;
+  if(K.regioner&&!K.regioner.includes(r.omrade))return false;
+  if(K.navn&&!K.navn.some(n=>r.navn.toLowerCase().includes(n.toLowerCase())))return false;
+  return true}).sort((a,b)=>(tid(a)||0)-(tid(b)||0))}
+function beskriv(K){const d=[],n=x=>(+x.toFixed(1)).toLocaleString('nb-NO'),f=(iv,e)=>iv.min!==null&&iv.max!==null?`${n(iv.min)}–${n(iv.max)} ${e}`:iv.min!==null?`over ${n(iv.min)} ${e}`:`under ${n(iv.max)} ${e}`;
+ if(K.hm)d.push(f(K.hm,'hm'));if(K.tid)d.push(f(K.tid,'t opp'));if(K.km)d.push(f(K.km,'km'));if(K.topp)d.push('topp '+f(K.topp,'moh.'));
+ if(K.regioner)d.push(K.regioner.join(' / '));if(K.navn)d.push(K.navn.join(', '));return d.join(', ')}
+function chatMelding(hvem,tekst){const el=document.createElement('div');el.className='cm '+hvem;el.textContent=tekst;$('chatlogg').appendChild(el);$('chatlogg').scrollTop=1e9;return el}
+function settUtvalg(ids){UTVALG=ids?new Set(ids):null;$('chatnull').hidden=!UTVALG;if(valgt&&UTVALG&&!UTVALG.has(valgt))fravelg();brukFilter()}
+let chatOpptatt=false;
+$('chatform').onsubmit=async e=>{e.preventDefault();const tekst=$('chatinn').value.trim();if(!tekst||chatOpptatt)return;$('chatinn').value='';chatOpptatt=true;
+ chatMelding('meg',tekst); const venter=chatMelding('bot','Tolker …');
+ try{
+ let K={}; const c=await tolkClaude(tekst); if(c)K=rensK(c);
+ if(!Object.keys(K).length)K=rensK(tolkLokalt(tekst));
+ if(!Object.keys(K).length){venter.textContent='Jeg fant ingen krav jeg forstår. Prøv med tall og enhet, for eksempel «over 1000 høydemeter», «4–5 timer» eller «under 6 km», gjerne med region ('+REGIONER.join(', ')+').';return}
+ const treff=velgTurer(K);
+ venter.textContent=`Krav: ${beskriv(K).replace(/\.$/,'')}. ${treff.length?`${treff.length} tur${treff.length===1?'':'er'} passer og er markert i kartet.`:'Ingen turer passer.'}`+(K.tid?` Tid opp er beregnet med ${PAR.km} km/t og ${PAR.hm} hm/t.`:'');
+ if(!treff.length)return;
+ const ol=document.createElement('ol');
+ treff.slice(0,30).forEach(r=>{const li=document.createElement('li');li.textContent=r.navn+' ';const sp=document.createElement('span');const t=tid(r);
+  sp.textContent=`${r.hm?r.hm+' hm':''}${t?' · '+fmtTid(t):''} · ${r.lengde_km.toLocaleString('nb-NO')} km`;li.appendChild(sp);li.onclick=()=>velg(r.id,true);ol.appendChild(li)});
+ venter.appendChild(ol); if(treff.length>30)venter.appendChild(document.createTextNode(`… og ${treff.length-30} til i kartet.`));
+ settUtvalg(treff.map(r=>r.id));
+ const g=L.featureGroup(treff.map(r=>lag[r.id]).filter(Boolean)); if(g.getLayers().length)kart.fitBounds(g.getBounds(),{padding:[40,40],maxZoom:13});
+ }finally{chatOpptatt=false;$('chatlogg').scrollTop=1e9}};
+$('chatnull').onclick=()=>{settUtvalg(null);chatMelding('bot','Utvalget er fjernet. Alle turer vises igjen.')};
+$('chatmodus').textContent=(window.claude&&typeof window.claude.use==='function')?'Ønsket tolkes av Claude (første gang blir du bedt om samtykke). Virker ikke det, tolkes teksten lokalt.':'Teksten tolkes lokalt i nettleseren: tall med enhet (hm, moh., km, timer), region og fjellnavn.';
+
 (async()=>{
  const c=window.claude;
  if(!c||typeof c.use!=='function'){lastLokalt();$('red-lager').textContent='Endringer lagres i denne nettleseren. Bruk eksport for å ta vare på dem.';etterLast();return}
