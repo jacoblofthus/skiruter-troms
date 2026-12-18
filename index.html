@@ -985,7 +985,8 @@ html,body{margin:0;height:100%;font:14px/1.4 system-ui,"Segoe UI",Roboto,Arial,s
  <div class="rk"><button id="rb-opp">+ Ny tur</button><button id="rb-ned">+ Ny nedkjøring</button>
  <button id="rb-punkt">Flytt punkter</button><button id="rb-slaa">Slå sammen</button>
  <button id="rb-type">Gjør til nedkjøring</button><button id="rb-snu">Snu retning</button>
- <button id="rb-slettl" class="fare">Slett linje</button><button id="rb-angre">Angre (Ctrl+Z)</button></div>
+ <button id="rb-splitt">Del linje</button><button id="rb-angre">Angre (Ctrl+Z)</button>
+ <button id="rb-slettl" class="fare">Slett linje</button></div>
  <div id="red-rute" hidden><label class="lbl" for="red-navn">Valgt rute</label><input id="red-navn" type="text" autocomplete="off">
  <div class="rk"><button id="rb-slettr" class="fare">Slett rute</button><button id="rb-tilbake">Tilbakestill rute</button></div></div>
  <span class="lbl">Eksport</span><div class="rk"><button id="rb-geojson">GeoJSON</button><button id="rb-gpx">GPX</button></div>
@@ -1077,7 +1078,7 @@ const tilK=ll=>ll.map(p=>[+p.lng.toFixed(6),+p.lat.toFixed(6)]);
 const tilLL=k=>k.map(([lo,la])=>[la,lo]);
 
 const BLA2='#1f5fd1';
-const lag={}; let valgt=null, valgtL=null, red=false, slaaModus=false, punktLag=null, tegnerNed=false;
+const lag={}; let valgt=null, valgtL=null, red=false, slaaModus=false, splittModus=false, punktLag=null, tegnerNed=false;
 
 function tegn(r){
  if(lag[r.id]){lag[r.id].remove();delete lag[r.id]}
@@ -1106,7 +1107,7 @@ function klikk(e,id,i){
  if(kart.pm.globalDrawModeEnabled())return;
  L.DomEvent.stopPropagation(e);
  if(punktLag)return;
- if(red&&i!==null){if(slaaModus&&valgtL){slaaSammen(valgtL,{id,i});return} velgLinje(id,i)}
+ if(red&&i!==null){if(splittModus&&valgtL){splitt(valgtL,{id,i},e.latlng);return} if(slaaModus&&valgtL){slaaSammen(valgtL,{id,i},e.latlng);return} velgLinje(id,i)}
  else velg(id);
 }
 function velgLinje(id,i){const forrige=valgtL;valgtL={id,i};if(forrige&&forrige.id!==id)farge(forrige.id,BLA);velg(id);oppdaterRed()}
@@ -1139,8 +1140,8 @@ function oppdaterKort(){const r=valgt&&T[valgt]; if(!r||r.slettet)return;
  document.getElementById('k-lengde').textContent=r.lengde_km.toLocaleString('nb-NO')+' km';
   document.getElementById('k-hmd').hidden=!r.hm; document.getElementById('k-hm').textContent=r.hm?r.hm+' m':'–';
 }
-function fravelg(){ferdigPunkter(true);slaaModus=false;valgtL=null;if(valgt){farge(valgt,BLA);relaterte(valgt,false)}valgt=null;document.getElementById('kort').hidden=true;oppdaterRed();history.replaceState(null,'',location.pathname)}
-kart.on('click',()=>{if(kart.pm.globalDrawModeEnabled()||punktLag)return;if(slaaModus){slaaModus=false;oppdaterRed();return}fravelg()});
+function fravelg(){ferdigPunkter(true);slaaModus=false;splittModus=false;valgtL=null;if(valgt){farge(valgt,BLA);relaterte(valgt,false)}valgt=null;document.getElementById('kort').hidden=true;oppdaterRed();history.replaceState(null,'',location.pathname)}
+kart.on('click',()=>{if(kart.pm.globalDrawModeEnabled()||punktLag)return;if(slaaModus||splittModus){slaaModus=false;splittModus=false;oppdaterRed();return}fravelg()});
 document.getElementById('kortlukk').onclick=fravelg;
 document.getElementById('inn').onclick=()=>kart.zoomIn(); document.getElementById('ut').onclick=()=>kart.zoomOut();
 
@@ -1157,7 +1158,7 @@ document.addEventListener('keydown',e=>{
  if(e.key!=='Escape')return;
  if(kart.pm.globalDrawModeEnabled()){kart.pm.disableDraw();oppdaterRed();return}
  if(punktLag){ferdigPunkter(true);return}
- if(slaaModus){slaaModus=false;oppdaterRed();return}
+ if(slaaModus||splittModus){slaaModus=false;splittModus=false;oppdaterRed();return}
  Object.values(paneler).forEach(p=>document.getElementById(p).hidden=true);settRed(false);fravelg()});
 
 // søk
@@ -1193,7 +1194,7 @@ const alle=L.featureGroup(Object.values(lag)); kart.fitBounds(alle.getBounds(),{
 // ---- redigering ----
 const $=id=>document.getElementById(id);
 const angreStabel=[];
-function status(t,feil){const s=$('red-status');s.textContent=t;s.classList.toggle('feil',!!feil)}
+function status(t,feil){const s=$('red-status');s.textContent=t;s.dataset.lagret='';s.classList.toggle('feil',!!feil)}
 function endre(ids,fn){
  angreStabel.push(ids.map(id=>[id,T[id]?JSON.stringify(T[id]):null])); if(angreStabel.length>100)angreStabel.shift();
  fn();
@@ -1206,13 +1207,13 @@ function oppfrisk(id){const r=T[id];
  lagre(id)}
 function etterEndring(){if(valgtL&&(!T[valgtL.id]||!T[valgtL.id].linjer[valgtL.i]))valgtL=null; if(valgt)farge(valgt,AKTIV); oppdaterKort(); oppdaterRed(); sok()}
 function angre(){const s=angreStabel.pop(); if(!s){status('Ingenting å angre.');return}
- ferdigPunkter(false); slaaModus=false;
+ ferdigPunkter(false); slaaModus=false;splittModus=false;
  s.forEach(([id,j])=>{if(j===null)delete T[id];else T[id]=JSON.parse(j);oppfrisk(id)});
  valgtL=null; if(valgt&&(!T[valgt]||T[valgt].slettet))fravelg(); etterEndring(); status('Angret.')}
 
 function settRed(pa){
  if(red===pa)return; red=pa;
- if(!pa){ferdigPunkter(true);slaaModus=false;if(kart.pm.globalDrawModeEnabled())kart.pm.disableDraw();valgtL=null;if(valgt)farge(valgt,AKTIV);kart.doubleClickZoom.enable()}
+ if(!pa){ferdigPunkter(true);slaaModus=false;splittModus=false;if(kart.pm.globalDrawModeEnabled())kart.pm.disableDraw();valgtL=null;if(valgt)farge(valgt,AKTIV);kart.doubleClickZoom.enable()}
  else kart.doubleClickZoom.disable();
  $('red').classList.toggle('pa',pa); oppdaterRed();
 }
@@ -1222,13 +1223,14 @@ function oppdaterRed(){
  const h=$('red-hint');
  h.textContent=tegner?'Klikk i kartet for å sette punkter. Klikk på siste punkt for å avslutte, Esc for å avbryte.'
   :punktLag?'Dra i punktene for å flytte dem. Dra i de små midtpunktene for å legge til punkt. Høyreklikk på et punkt for å fjerne det. Trykk «Ferdig» når du er ferdig.'
-  :slaaModus?'Klikk på linja som skal slås sammen med den valgte. Endene som ligger nærmest hverandre, kobles sammen. Esc avbryter.'
+  :splittModus?'Klikk på den valgte (gule) linja der den skal deles. Delen etter klikkpunktet blir en egen rute, som du kan slette eller slå sammen med en annen linje. Esc avbryter.'
+  :slaaModus?'Klikk på linja som skal kobles til den valgte, nær den enden du vil koble. Den valgte linja kobles fra sin nærmeste ende. Esc avbryter.'
   :l?`Valgt linje: ${l.s?'nedkjøring':'oppstigning'}, ${l.k.length} punkter.`
-  :'Klikk på en linje for å velge den. «Ny tur» tegnes fra start til topp. «Ny nedkjøring» tegnes fra toppen og knyttes til valgt tur. Avslutter du nedkjøringen på en annen linje, følger den linja automatisk ned til bunnen (en ny tur som starter på en linje, følger den ned på samme måte). Linjer som bare krysser hverandre, kobles ikke. «Slå sammen» kobler to linjer til én.';
+  :'Klikk på en linje for å velge den. «Ny tur» tegnes fra start til topp. «Ny nedkjøring» tegnes fra toppen og knyttes til valgt tur. Avslutter du nedkjøringen på en annen linje, følger den linja automatisk ned til bunnen (en ny tur som starter på en linje, følger den ned på samme måte). Linjer som bare krysser hverandre, kobles ikke. «Del linje» deler valgt linje der du klikker. «Slå sammen» kobler valgt linje til en annen: klikk nær den enden av den andre linja du vil koble.';
  $('rb-punkt').textContent=punktLag?'Ferdig':'Flytt punkter';
- $('rb-punkt').classList.toggle('pa',!!punktLag); $('rb-slaa').classList.toggle('pa',slaaModus);
+ $('rb-punkt').classList.toggle('pa',!!punktLag); $('rb-slaa').classList.toggle('pa',slaaModus); $('rb-splitt').classList.toggle('pa',splittModus);
  $('rb-opp').classList.toggle('pa',tegner&&!tegnerNed); $('rb-ned').classList.toggle('pa',tegner&&tegnerNed);
- ['rb-punkt','rb-slaa','rb-type','rb-snu','rb-slettl'].forEach(b=>$(b).disabled=!l||(!!punktLag&&b!=='rb-punkt'));
+ ['rb-punkt','rb-slaa','rb-splitt','rb-type','rb-snu','rb-slettl'].forEach(b=>$(b).disabled=!l||(!!punktLag&&b!=='rb-punkt'));
  if(l)$('rb-type').textContent=l.s?'Gjør til tur (opp)':'Gjør til nedkjøring';
  $('rb-angre').disabled=!angreStabel.length;
  $('red-rute').hidden=!r||r.slettet;
@@ -1237,7 +1239,7 @@ function oppdaterRed(){
 }
 
 // tegne nye linjer
-function startTegning(ned){ferdigPunkter(true);slaaModus=false;tegnerNed=ned;
+function startTegning(ned){ferdigPunkter(true);slaaModus=false;splittModus=false;tegnerNed=ned;
  kart.pm.enableDraw('Line',{snappable:true,snapDistance:14,finishOn:'dblclick',
   templineStyle:{color:AKTIV,weight:3},hintlineStyle:{color:AKTIV,dashArray:'5 5'}});
  oppdaterRed()}
@@ -1321,23 +1323,53 @@ function ferdigPunkter(lagreDet){
  else{farge(id,AKTIV);oppdaterRed()}}
 
 // slå sammen
-function slaaSammen(a,b){
- slaaModus=false;
+function slaaSammen(a,b,klikkLL){
+ slaaModus=false;splittModus=false;
  if(a.id===b.id&&a.i===b.i){oppdaterRed();return}
  const A=T[a.id].linjer[a.i].k, B=T[b.id].linjer[b.i].k, rB=[...B].reverse();
- const valg=[[avst(A.at(-1),B[0]),()=>A.concat(B)],[avst(A.at(-1),B.at(-1)),()=>A.concat(rB)],
-  [avst(A[0],B.at(-1)),()=>B.concat(A)],[avst(A[0],B[0]),()=>rB.concat(A)]].sort((x,y)=>x[0]-y[0]);
- const [gap,lag_]=valg[0];
- if(gap>300){oppdaterRed();status(`Endene ligger ${Math.round(gap)} m fra hverandre. Slå bare sammen linjer som møtes, eller flytt et endepunkt først.`,true);return} const res=lag_().filter((p,j,arr)=>!j||avst(arr[j-1],p)>0.5);
+ // enden av B: den nærmeste klikkpunktet; enden av A: den nærmeste den valgte B-enden
+ const kp=klikkLL?[klikkLL.lng,klikkLL.lat]:null;
+ const bSlutt=kp?avst(kp,B.at(-1))<avst(kp,B[0]):Math.min(avst(A[0],B.at(-1)),avst(A.at(-1),B.at(-1)))<Math.min(avst(A[0],B[0]),avst(A.at(-1),B[0]));
+ const bEnde=bSlutt?B.at(-1):B[0];
+ const aSlutt=avst(A.at(-1),bEnde)<=avst(A[0],bEnde);
+ let res; if(aSlutt)res=A.concat(bSlutt?rB:B); else res=(bSlutt?B:rB).concat(A);
+ const gap=avst(aSlutt?A.at(-1):A[0],bEnde);
+ if(gap>2000){oppdaterRed();status(`Endene ligger ${Math.round(gap)} m fra hverandre. Flytt et endepunkt nærmere først.`,true);return}
+ res=res.filter((p,j,arr)=>!j||avst(arr[j-1],p)>0.5);
  const ai=(a.id===b.id&&b.i<a.i)?a.i-1:a.i;
  endre([...new Set([a.id,b.id])],()=>{T[a.id].linjer[a.i].k=res;T[b.id].linjer.splice(b.i,1)});
  velgLinje(a.id,ai);
- status(`Linjene er slått sammen. Avstand mellom endene som ble koblet: ${Math.round(gap)} m.`+(a.id!==b.id&&T[b.id]&&T[b.id].slettet?` Ruta «${T[b.id].navn}» hadde ingen linjer igjen og er fjernet.`:''))}
+ status(`Linjene er slått sammen`+(gap>1?` med en rett strekning på ${Math.round(gap)} m mellom endene`:'')+'.'+(a.id!==b.id&&T[b.id]&&T[b.id].slettet?` «${T[b.id].navn}» hadde ingen linjer igjen og er fjernet.`:'')+' Sjekk retningen (tur: start → topp).')}
+
+// del linje
+function splitt(a,b,klikkLL){
+ splittModus=false;
+ if(a.id!==b.id||a.i!==b.i){velgLinje(b.id,b.i);status('Velg først linja du vil dele, trykk «Del linje» og klikk på den.');return}
+ const r=T[a.id], l=r.linjer[a.i], k=l.k;
+ const P=kart.latLngToLayerPoint(klikkLL); let best=null;
+ const q=k.map(([lo,la])=>kart.latLngToLayerPoint([la,lo]));
+ for(let j=0;j<q.length-1;j++){const A=q[j],B=q[j+1],dx=B.x-A.x,dy=B.y-A.y,L2=dx*dx+dy*dy;
+  let t=L2?((P.x-A.x)*dx+(P.y-A.y)*dy)/L2:0;t=Math.max(0,Math.min(1,t));
+  const d=Math.hypot(A.x+t*dx-P.x,A.y+t*dy-P.y); if(!best||d<best.d)best={d,j,t}}
+ const {j,t}=best, pA=k[j], pB=k[j+1];
+ const pr=[+(pA[0]+t*(pB[0]-pA[0])).toFixed(6),+(pA[1]+t*(pB[1]-pA[1])).toFixed(6)];
+ const del1=k.slice(0,j+1).concat([pr]).filter((p,i,arr)=>!i||avst(arr[i-1],p)>0.5);
+ const del2=[pr].concat(k.slice(j+1)).filter((p,i,arr)=>!i||avst(arr[i-1],p)>0.5);
+ if(del1.length<2||del2.length<2){oppdaterRed();status('Klikk lenger fra enden av linja.',true);return}
+ const nid='egen-'+Date.now().toString(36);
+ const navn=r.navn.replace(/ \(del \d+\)$/,'')+' (del 2)';
+ endre([a.id,nid],()=>{
+  l.k=del1;
+  T[nid]={id:nid,navn,type:l.s?'ned':'tur',topp:r.topp,hm:null,region:r.region,omrade:r.omrade,url:r.url,lengde_km:0,
+   start:l.s?[]:[del2[0]],linjer:[{k:del2,s:l.s}],kilde:'egen',turer:l.s?(r.turer||[]).slice():[],nedkjoringer:[]}});
+ velgLinje(a.id,a.i);
+ status(`Linja er delt. Delen etter klikkpunktet er nå «${navn}». Velg den for å slette den eller slå den sammen med en annen linje.`)}
 
 $('rb-opp').onclick=()=>startTegning(false);
 $('rb-ned').onclick=()=>startTegning(true);
 $('rb-punkt').onclick=startPunkter;
-$('rb-slaa').onclick=()=>{if(!valgtL)return;ferdigPunkter(true);slaaModus=!slaaModus;oppdaterRed()};
+$('rb-slaa').onclick=()=>{if(!valgtL)return;ferdigPunkter(true);const p=!slaaModus;slaaModus=false;splittModus=false;slaaModus=p;oppdaterRed()};
+$('rb-splitt').onclick=()=>{if(!valgtL)return;ferdigPunkter(true);const p=!splittModus;slaaModus=false;splittModus=p;oppdaterRed()};
 $('rb-type').onclick=()=>{const {id,i}=valgtL;endre([id],()=>{T[id].linjer[i].s=!T[id].linjer[i].s})};
 $('rb-snu').onclick=()=>{const {id,i}=valgtL;endre([id],()=>{T[id].linjer[i].k.reverse()});status('Retningen på linja er snudd.')};
 $('rb-slettl').onclick=()=>{const {id,i}=valgtL;valgtL=null;endre([id],()=>{T[id].linjer.splice(i,1)});status('Linja er slettet. Ctrl+Z angrer.')};
@@ -1363,7 +1395,9 @@ async function skriv(id){
  try{
   if(db){const d=db.doc('ruter/'+id); if(verdi===null)await d.delete(); else await d.set({json:verdi,t:Date.now()})}
   else{if(verdi===null)localStorage.removeItem(LS+id);else localStorage.setItem(LS+id,verdi)}
-  status(db?'Endringene er lagret i artefaktet.':'Endringene er lagret i denne nettleseren.');
+  const m=db?'Endringene er lagret i artefaktet.':'Endringene er lagret i denne nettleseren.', st=$('red-status');
+  if(!st.textContent||st.dataset.lagret||st.classList.contains('feil')){status(m);st.dataset.lagret='1'}
+  else if(!st.textContent.endsWith(' Lagret.')){st.textContent+=' Lagret.'}
  }catch(e){status('Kunne ikke lagre: '+(e&&(e.message||e.code)||e),true)}}
 function bruk(id,json){try{const r=JSON.parse(json);r.id=id;r.omrade=r.omrade||r.region;T[id]=r;tegn(r)}catch(e){}}
 function lastLokalt(){try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(LS))bruk(k.slice(LS.length),localStorage.getItem(k))}}catch(e){}}
