@@ -13,3 +13,12 @@ Interaktivt kart over toppturer i snøskredregionene Tromsø, Lyngen, Indre Trom
 - Bakgrunnskart: Kartverket (cache.kartverket.no), Esri World Imagery, Kartverket NHM DTM 1 m (terrengskygge, WMS).
 - Bratthet: NVE (kart.nve.no, Bratthet_snoskred).
 - Høyder: Kartverket NHM DTM. Stedsnavn: Kartverket stedsnavn-API.
+- Nullgradsgrense og prognose: DWD ICON (icon_seamless) via Open-Meteo (api.open-meteo.com), CC BY 4.0.
+- Terreng for nullgradslaget: Terrarium-høydefliser, AWS Open Data (Mapzen).
+- Værstasjoner: MET Norway, Frost API (frost.met.no), CC BY 4.0.
+- Skredvarsel: NVE/Varsom API (api01.nve.no).
+
+## Værdata
+`skript/hent_vaer.py` kjøres hver time av `.github/workflows/vaer.yml` og skriver `data/vaer.json`,
+som publiseres sammen med siden. Føremeldingen i «Oversikt» er regelbasert tekst laget av prognose,
+målinger og skredvarsel. Workflowen krever hemmeligheten `FROST_CLIENT_ID` og at Pages-kilden er «GitHub Actions».

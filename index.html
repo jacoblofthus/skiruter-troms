@@ -975,8 +975,86 @@ html,body{margin:0;height:100%;font:14px/1.4 system-ui,"Segoe UI",Roboto,Arial,s
 #chatlogg{max-height:46vh;overflow:auto;display:flex;flex-direction:column}
 #chatform{display:flex;gap:6px;margin-top:8px}#chatinn{flex:1;padding:8px 10px;border:1px solid #b9c2cf;border-radius:8px;font:inherit;font-size:14px}
 #chatform button{border:0;background:var(--bla);color:#fff;border-radius:8px;padding:0 12px;font:inherit;cursor:pointer}
-.cm ol{margin:6px 0 0;padding-left:18px}.cm li{cursor:pointer;margin:3px 0}.cm li:hover{text-decoration:underline}.cm li span{color:#5b6576}.skyggeover{mix-blend-mode:multiply}</style></head><body>
-<div id="kart"></div>
+.cm ol{margin:6px 0 0;padding-left:18px}.cm li{cursor:pointer;margin:3px 0}.cm li:hover{text-decoration:underline}.cm li span{color:#5b6576}.skyggeover{mix-blend-mode:multiply}#meny{position:fixed;left:0;top:0;bottom:0;width:176px;background:#f3f5f8;border-right:1px solid #dde3ea;z-index:1200;padding:14px 10px;box-sizing:border-box}
+#meny .mtittel{font-size:11px;letter-spacing:.12em;color:#5b6576;font-weight:600;margin:4px 8px 12px}
+#meny button{display:flex;align-items:center;gap:10px;width:100%;border:1px solid transparent;background:none;padding:9px 10px;border-radius:6px;font:inherit;font-size:14px;color:#1d2433;cursor:pointer;text-align:left;margin-bottom:4px}
+#meny button:hover{background:#e8edf3}
+#meny button.pa{background:#dfe8f3;border-color:#b9cbe0;font-weight:600}
+#meny svg{width:16px;height:16px;flex:none}
+#kartvisning,#oversikt{position:fixed;left:176px;top:0;right:0;bottom:0}
+#oversikt{overflow:auto;background:#fff}
+.ov-inn{max-width:1100px;margin:0 auto;padding:22px 28px 40px}
+.ov-topp{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;border-bottom:3px solid #2f7d5c;padding-bottom:12px}
+.ov-topp h1{margin:0;font-size:26px}
+.ov-valg{display:flex;gap:10px;align-items:center;font-size:12px;color:#5b6576}
+.ov-valg select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid #b9c2cf;border-radius:6px;color:#1d2433;background:#fff}
+.ov-valg button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid #b9c2cf;border-radius:6px;background:#fff;color:#1d2433;cursor:pointer}
+.ov-kort{border:1px solid #e3e7ee;border-radius:6px;padding:18px 22px;margin-top:16px}
+.ov-kicker{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.08em;color:#2f7d5c;font-weight:700;text-transform:uppercase}
+.ov-kicker span:last-child{color:#5b6576;font-weight:400;letter-spacing:0;text-transform:none}
+.ov-kort h2{margin:8px 0 6px;font-size:19px}
+.ov-ingress{font-weight:600;font-size:15px;max-width:780px;line-height:1.55}
+.ov-to{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#f3f6f9;border-radius:10px;padding:14px 16px;margin:14px 0}
+.ov-to h3,.ov-boks h3{margin:0 0 6px;font-size:14px}
+.ov-to p,.ov-boks p,.ov-boks li{font-size:13px;color:#3d4657;margin:0;line-height:1.55}
+.ov-boks{border-left:3px solid #5b6576;background:#f6f7f9;padding:10px 14px;margin:12px 0}
+.ov-boks ul{margin:0;padding-left:18px}
+.ov-avsnitt{font-size:13px;color:#3d4657;margin:10px 0;line-height:1.55}
+.ov-avsnitt b{color:#1d2433}
+.fg{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:4px;font-weight:700;font-size:16px;margin-right:10px;vertical-align:middle}
+.fg1{background:#56b528;color:#fff}.fg2{background:#ffe800;color:#1d2433}.fg3{background:#f18700;color:#fff}.fg4{background:#e3001b;color:#fff}.fg5{background:#1d1d1b;color:#fff}.fg0{background:#c8ccd2}
+.ov-skred{display:flex;align-items:flex-start;gap:4px;border:1px solid #e3e7ee;border-radius:8px;padding:12px 14px;margin:14px 0 4px}
+.ov-skred p{margin:2px 0 0;font-size:13px;color:#3d4657}
+.ov-grunnlag summary{cursor:pointer;font-size:12px;color:#3d4657}
+.ov-grunnlag p{font-size:12px;color:#5b6576;margin:6px 0}
+.ov-feil{background:#fff4e5;border:1px solid #f5c47a;border-radius:8px;padding:12px 14px;font-size:13px;margin-top:16px}
+/* nullgrad */
+#ng-panel{position:absolute;z-index:1000;top:12px;left:50%;transform:translateX(-50%);background:#fff;border-radius:10px;box-shadow:var(--skygge);padding:8px 12px;font-size:12px;width:min(560px,calc(100% - 150px))}
+#ng-panel .rad{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#ng-panel input[type=range]{flex:1;min-width:120px}
+#ng-panel .tegn{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px;color:#3d4657}
+#ng-panel .tegn i{display:inline-block;width:11px;height:11px;margin-right:4px;vertical-align:-1px}
+#ng-panel button{border:1px solid #b9c2cf;background:#fff;border-radius:6px;padding:2px 8px;cursor:pointer;font:inherit}
+#ng-tekst{color:#5b6576;margin-top:3px}
+/* stasjoner */
+.st-ikon{background:#fff;border:1.5px solid #2c3e64;border-radius:4px;font:600 11px/16px system-ui,sans-serif;color:#1d2433;text-align:center;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.st-ikon.kald{border-color:#2563eb;color:#1e40af}.st-ikon.varm{border-color:#ea580c;color:#9a3412}
+#st-dialog{position:fixed;inset:0;z-index:3000;background:rgba(20,28,40,.45);display:grid;place-items:center}
+#st-dialog[hidden]{display:none}
+.st-boks{background:#fff;border-radius:6px;width:min(820px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;padding:16px 20px;box-sizing:border-box}
+.st-hode{display:flex;justify-content:space-between;align-items:flex-start}
+.st-hode h2{margin:0;font-size:20px}
+.st-hode button{border:1px solid #b9c2cf;background:#fff;border-radius:6px;padding:8px 14px;cursor:pointer;font:inherit}
+.st-faner{display:flex;gap:6px;margin:12px 0 6px}
+.st-faner button{border:1px solid #c7ced8;background:#fff;padding:8px 14px;border-radius:4px;cursor:pointer;font:inherit;font-size:13px}
+.st-faner button.pa{background:#1f3a5a;color:#fff;border-color:#1f3a5a}
+.st-graf text{font:11px system-ui,sans-serif;fill:#3d4657}
+.st-tabell{font-size:12px;border-collapse:collapse;margin-top:6px}
+.st-tabell td,.st-tabell th{padding:2px 8px;border-bottom:1px solid #eef1f4;text-align:right}
+.st-kilde{font-size:12px;color:#5b6576;margin-top:8px}
+@media (max-width:700px){
+ #meny{width:auto;right:0;bottom:auto;height:48px;display:flex;align-items:center;gap:6px;padding:6px 8px}
+ #meny .mtittel{display:none}#meny button{width:auto;margin:0}
+ #kartvisning,#oversikt{left:0;top:48px}
+ .ov-to{grid-template-columns:1fr}.ov-inn{padding:14px}
+ #ng-panel{top:auto;bottom:80px;width:calc(100% - 24px)}}
+</style></head><body>
+<nav id="meny" aria-label="Sider"><div class="mtittel">UTFORSK TROMS</div>
+ <button data-vis="oversikt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 9h8M8 12h8M8 15h5"/></svg>Oversikt</button>
+ <button data-vis="kart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Kart</button>
+</nav>
+<section id="oversikt" hidden><div class="ov-inn">
+ <div class="ov-topp"><h1 id="ov-tittel">Føret i Troms</h1>
+  <div class="ov-valg"><label for="ov-region">Varslingsregion</label><select id="ov-region"></select><span id="ov-hentet"></span><button id="ov-oppdater" type="button">Oppdater</button></div></div>
+ <div id="ov-innhold"><p class="ov-avsnitt">Henter data …</p></div>
+</div></section>
+<div id="st-dialog" hidden><div class="st-boks" role="dialog" aria-modal="true" aria-labelledby="st-navn">
+ <div class="st-hode"><div><h2 id="st-navn"></h2><div class="st-kilde" id="st-info"></div></div><button type="button" id="st-lukk">Lukk</button></div>
+ <div class="st-faner"><button data-d="1">Siste 24 t</button><button data-d="3" class="pa">Siste 3 døgn</button><button data-d="7">Siste 7 døgn</button></div>
+ <div id="st-graf"></div>
+ <details><summary class="st-kilde">Vis målingene som tabell</summary><div id="st-tabell"></div></details>
+ <div class="st-kilde">Målinger: MET Norway · Frost (CC BY 4.0). Norsk tid.</div></div></div>
+<div id="kartvisning"><div id="kart"></div>
 
 <button class="knapp" id="sok" title="Søk etter rute" aria-label="Søk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
 <button class="knapp" id="filter" title="Filter" aria-label="Filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg><span class="merke" hidden>0</span></button>
@@ -1028,6 +1106,8 @@ html,body{margin:0;height:100%;font:14px/1.4 system-ui,"Segoe UI",Roboto,Arial,s
  <label><input type="radio" name="bak" value="skygge"> Terrengskygge (Kartverket DTM 1 m)</label></div>
  <h2 style="margin-top:12px">Overlegg</h2>
  <div class="lagvalg"><label><input type="checkbox" id="skyggeover"> Terrengskygge over bakgrunnen</label>
+ <label><input type="checkbox" id="nullgradvalg"> Nullgradsgrense (DWD ICON)</label>
+ <label><input type="checkbox" id="stasjonsvalg"> Værstasjoner (MET Frost)</label>
  <label><input type="checkbox" id="bratt"> Bratthet, snøskred (NVE)</label>
  <label style="display:block;font-size:12px;color:#5b6576">Gjennomsiktighet <input type="range" id="brattop" min="20" max="100" value="60" style="width:100%"></label></div></div>
 
@@ -1051,6 +1131,7 @@ html,body{margin:0;height:100%;font:14px/1.4 system-ui,"Segoe UI",Roboto,Arial,s
  <div class="tall"><div id="k-toppd"><b id="k-topp"></b>Topp</div><div id="k-hmd"><b id="k-hm"></b><span id="k-hml">Høydemeter</span></div><div><b id="k-lengde"></b><span id="k-ll">Start–topp</span></div><div id="k-tidd"><b id="k-tid"></b>Tid opp (est.)</div><div id="k-vard"><b id="k-var"></b>Alt. nedkjøringer</div></div>
  <p class="merknad"><a id="k-url" href="#" target="_blank" rel="noopener">Turbeskrivelse hos Fri Flyt ↗</a><span id="k-ingen">Ingen turbeskrivelse koblet til ruta.</span><span id="k-andre"></span></p></div>
 
+</div>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
  * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
@@ -1576,4 +1657,162 @@ cb.onchange=()=>brattVis(cb.checked);
 op.oninput=()=>{brattLag.setOpacity(op.value/100);try{localStorage.setItem('skiruter.brattop',op.value)}catch(e){}};
 try{const o=localStorage.getItem('skiruter.brattop');if(o){op.value=o;brattLag.setOpacity(o/100)}if(localStorage.getItem('skiruter.bratt')==='1')brattVis(true)}catch(e){}
 
+
+// ================= Oversikt, nullgradsgrense og værstasjoner (data fra data/vaer.json, laget av GitHub Action) =================
+const VAER={data:null,feil:null};
+const OSLO_FMT=new Intl.DateTimeFormat('nb-NO',{timeZone:'Europe/Oslo',weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+const tidUTC=s=>new Date(s.length<=16?s+':00Z':s);
+function vesc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function hentVaer(tving){
+ try{const r=await fetch('data/vaer.json'+(tving?'?t='+Date.now():''),{cache:tving?'no-store':'default'});
+  if(!r.ok)throw new Error('HTTP '+r.status); VAER.data=await r.json(); VAER.feil=null}
+ catch(e){VAER.feil=e.message||String(e)}
+ visOversikt(); oppdaterNullgradTider(); lagStasjoner()}
+
+// ---------- sidevalg ----------
+function visSide(s){
+ document.getElementById('oversikt').hidden=s!=='oversikt';
+ document.getElementById('kartvisning').style.visibility=s==='kart'?'visible':'hidden';
+ document.querySelectorAll('#meny button').forEach(b=>b.classList.toggle('pa',b.dataset.vis===s));
+ try{localStorage.setItem('skiruter.side',s)}catch(e){}
+ if(s==='kart')setTimeout(()=>kart.invalidateSize(),50)}
+document.querySelectorAll('#meny button').forEach(b=>b.onclick=()=>visSide(b.dataset.vis));
+
+// ---------- Oversikt ----------
+const ovReg=document.getElementById('ov-region');
+function visOversikt(){
+ const d=VAER.data, inn=document.getElementById('ov-innhold');
+ if(!d){inn.innerHTML=`<div class="ov-feil">Fant ikke værdata (<code>data/vaer.json</code>: ${vesc(VAER.feil)}). Dataene lages av en GitHub Action i repoet og finnes bare på GitHub Pages-siden, ikke når fila åpnes lokalt.</div>`;return}
+ if(!ovReg.options.length){Object.entries(d.regioner).sort((a,b)=>a[1].localeCompare(b[1],'nb')).forEach(([id,n])=>{const o=document.createElement('option');o.value=id;o.textContent=n;ovReg.appendChild(o)});
+  let v=null;try{v=localStorage.getItem('skiruter.region')}catch(e){} ovReg.value=v&&d.regioner[v]?v:'3011'}
+ const id=ovReg.value, f=(d.foremelding||{})[id], navn=d.regioner[id];
+ document.getElementById('ov-tittel').textContent='Føret i '+navn;
+ document.getElementById('ov-hentet').textContent='Oversikt laget '+OSLO_FMT.format(new Date(d.laget));
+ if(!f){inn.innerHTML=`<div class="ov-feil">Ingen føremelding for ${vesc(navn)} i siste datasett.</div>`;return}
+ const sv=f.skredvarsel;
+ const FG=['Ikke vurdert','1 – Liten','2 – Moderat','3 – Betydelig','4 – Stor','5 – Meget stor'];
+ inn.innerHTML=`<div class="ov-kort">
+  <div class="ov-kicker"><span>Føremelding · neste døgn</span><span>${vesc(OSLO_FMT.format(new Date(f.laget)))} · regelbasert tekst</span></div>
+  <h2>${vesc(f.tittel)}</h2><p class="ov-ingress">${vesc(f.ingress)}</p>
+  ${sv?`<div class="ov-skred"><span class="fg fg${sv.faregrad}">${sv.faregrad||'–'}</span><div><b>Snøskredvarsel ${vesc(sv.dato)}: faregrad ${vesc(FG[sv.faregrad]||sv.faregrad)}</b>${sv.problemer&&sv.problemer.length?' · '+vesc(sv.problemer.join(', ')):''}<p>${vesc(sv.tekst)}</p><p><a href="https://www.varsom.no/snoskredvarsling/" target="_blank" rel="noopener">Les hele varselet på varsom.no ↗</a></p></div></div>`:''}
+  <div class="ov-to"><div><h3>I dalen</h3><p>${vesc(f.dal)}</p></div><div><h3>På fjellet</h3><p>${vesc(f.fjell)}</p></div></div>
+  <div class="ov-boks"><h3>Utsikter dag 2–4</h3><ul>${(f.utsikter||[]).map(u=>`<li>${vesc(u)}</li>`).join('')}</ul></div>
+  <p class="ov-avsnitt"><b>Lokale observasjoner siste døgn</b> · ${vesc(f.observasjoner)}</p>
+  <p class="ov-avsnitt"><b>Usikkerhet</b> · ${vesc(f.uvisse)}</p>
+  <details class="ov-grunnlag"><summary>Grunnlaget for føremeldingen</summary>
+   <p>Prognose: ${vesc(f.grunnlag.prognose)} for to punkt: dal ${vesc(f.grunnlag.punkt.dal.join(', '))} og fjell ${vesc(f.grunnlag.punkt.fjell.join(', '))} (bredde, lengde, moh.). Punktene er median av startpunkt og topper for turene i regionen.</p>
+   <p>Målinger: MET Norway Frost, ${f.grunnlag.stasjoner} stasjoner i regionen siste døgn. Snøskredvarsel: NVE Varsom.</p>
+   <p>Teksten er satt sammen etter faste regler fra tallene over, ikke skrevet av en vakthavende. Kontroller alltid mot varsom.no og egne observasjoner.</p>
+   ${(d.feil||[]).length?`<p>Feil ved siste henting: ${vesc(d.feil.join('; '))}</p>`:''}</details></div>`}
+ovReg.onchange=()=>{try{localStorage.setItem('skiruter.region',ovReg.value)}catch(e){}visOversikt()};
+document.getElementById('ov-oppdater').onclick=()=>hentVaer(true);
+
+// ---------- nullgradsgrense ----------
+const NG={t:0,sone:100,alfa:.55,lag:null,flis:new Set()};
+function ngVerdi(lon,lat){
+ const g=VAER.data&&VAER.data.nullgrad; if(!g)return null;
+ const nx=g.lon.length,ny=g.lat.length,dx=g.lon[1]-g.lon[0],dy=g.lat[1]-g.lat[0];
+ const fx=(lon-g.lon[0])/dx,fy=(lat-g.lat[0])/dy; if(fx<0||fy<0||fx>nx-1||fy>ny-1)return null;
+ const i=Math.min(nx-2,Math.floor(fx)),j=Math.min(ny-2,Math.floor(fy)),u=fx-i,v=fy-j,F=g.fl[NG.t];
+ const a=F[j*nx+i],b=F[j*nx+i+1],c=F[(j+1)*nx+i],e=F[(j+1)*nx+i+1]; if(a==null||b==null||c==null||e==null)return null;
+ return (a*(1-u)+b*u)*(1-v)+(c*(1-u)+e*u)*v}
+function fargNG(cv){
+ if(!cv._h)return; const ctx=cv.getContext('2d'),im=ctx.createImageData(256,256),p=im.data,A=255;
+ const {z,x,y}=cv._k, n=256*2**z;
+ // nullgradsgrensen varierer lite innen ei flis: regn den ut i et 17x17-rutenett og interpoler
+ const S=16,fl=new Float32Array((S+1)*(S+1));
+ for(let j=0;j<=S;j++)for(let i=0;i<=S;i++){const px=x*256+i*256/S,py=y*256+j*256/S;const lon=px/n*360-180,lat=Math.atan(Math.sinh(Math.PI*(1-2*py/n)))*180/Math.PI;const v=ngVerdi(lon,lat);fl[j*(S+1)+i]=v==null?NaN:v}
+ for(let py=0;py<256;py++){const fy=py/256*S,j=Math.min(S-1,Math.floor(fy)),v=fy-j;
+  for(let px=0;px<256;px++){const k=(py*256+px),h=cv._h[k];if(!(h>0))continue;
+   const fx=px/256*S,i=Math.min(S-1,Math.floor(fx)),u=fx-i;
+   const f=(fl[j*(S+1)+i]*(1-u)+fl[j*(S+1)+i+1]*u)*(1-v)+(fl[(j+1)*(S+1)+i]*(1-u)+fl[(j+1)*(S+1)+i+1]*u)*v;
+   if(isNaN(f)){p[k*4]=140;p[k*4+1]=146;p[k*4+2]=156;p[k*4+3]=90;continue}
+   const o=k*4; if(h>f+NG.sone){p[o]=37;p[o+1]=99;p[o+2]=235}else if(h<f-NG.sone){p[o]=234;p[o+1]=88;p[o+2]=12}else{p[o]=126;p[o+1]=34;p[o+2]=206}p[o+3]=A}}
+ ctx.putImageData(im,0,0)}
+const NGLag=L.GridLayer.extend({
+ createTile(c,done){const cv=document.createElement('canvas');cv.width=cv.height=256;cv._k={z:c.z,x:c.x,y:c.y};
+  const tz=Math.min(c.z,14),f=2**(c.z-tz),tx=Math.floor(c.x/f),ty=Math.floor(c.y/f);
+  const img=new Image();img.crossOrigin='anonymous';
+  img.onload=()=>{try{const t=document.createElement('canvas');t.width=t.height=256;const tc=t.getContext('2d');tc.imageSmoothingEnabled=true;
+    const s=256/f;tc.drawImage(img,(c.x%f)*s,(c.y%f)*s,s,s,0,0,256,256);const d=tc.getImageData(0,0,256,256).data,h=new Float32Array(65536);
+    for(let k=0;k<65536;k++)h[k]=d[k*4]*256+d[k*4+1]+d[k*4+2]/256-32768;cv._h=h;fargNG(cv);NG.flis.add(cv)}catch(e){}done(null,cv)};
+  img.onerror=()=>done(null,cv);
+  img.src=`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${tz}/${tx}/${ty}.png`;return cv}});
+function ngTekst(){const g=VAER.data&&VAER.data.nullgrad;const el=document.getElementById('ng-tekst');if(!el)return;
+ if(!g){el.textContent='Ingen nullgradsdata ('+(VAER.feil||'mangler i datasettet')+').';return}
+ const c=kart.getCenter(),v=ngVerdi(c.lng,c.lat);
+ document.getElementById('ng-tid').textContent=OSLO_FMT.format(tidUTC(g.tid[NG.t]));
+ el.textContent=(v==null?'Kartsenteret er utenfor modellområdet.':`0 °C ved om lag ${Math.round(v/10)*10} moh. midt i kartet.`)+` Sone ±${NG.sone} m. ${g.modell}, hentet ${OSLO_FMT.format(new Date(g.hentet))}. Terreng: Terrarium-høydefliser (AWS Open Data).`}
+function oppdaterNullgradTider(){const g=VAER.data&&VAER.data.nullgrad,s=document.getElementById('ng-t');if(!g||!s)return;
+ s.max=g.tid.length-1;const naa=Date.now();let best=0;g.tid.forEach((t,i)=>{if(Math.abs(tidUTC(t)-naa)<Math.abs(tidUTC(g.tid[best])-naa))best=i});NG.t=best;s.value=best;omfarg();ngTekst()}
+function omfarg(){NG.flis.forEach(cv=>{if(!cv.isConnected){NG.flis.delete(cv);return}fargNG(cv)})}
+function settNG(pa){
+ let p=document.getElementById('ng-panel');
+ if(pa&&!p){p=document.createElement('div');p.id='ng-panel';p.innerHTML=`<div class="rad"><b>Nullgradsgrense</b><button type="button" id="ng-forr">‹</button><input type="range" id="ng-t" min="0" max="0" value="0"><button type="button" id="ng-neste">›</button><span id="ng-tid"></span></div>
+  <div class="rad"><span>Styrke</span><input type="range" id="ng-a" min="15" max="100" value="${Math.round(NG.alfa*100)}" style="max-width:140px"></div>
+  <div class="tegn"><span><i style="background:#2563eb"></i>Under 0 °C</span><span><i style="background:#ea580c"></i>Over 0 °C</span><span><i style="background:#7e22ce"></i>Nullgradssone (±${NG.sone} m)</span><span><i style="background:#8c929c"></i>Utenfor modellområdet</span></div><div id="ng-tekst"></div>`;
+  document.getElementById('kartvisning').appendChild(p);
+  const s=document.getElementById('ng-t');s.oninput=()=>{NG.t=+s.value;omfarg();ngTekst()};
+  document.getElementById('ng-forr').onclick=()=>{s.value=Math.max(0,+s.value-1);s.oninput()};
+  document.getElementById('ng-neste').onclick=()=>{s.value=Math.min(+s.max,+s.value+1);s.oninput()};
+  document.getElementById('ng-a').oninput=e=>{NG.alfa=e.target.value/100;if(NG.lag)NG.lag.setOpacity(NG.alfa)};
+  kart.on('moveend',ngTekst); oppdaterNullgradTider()}
+ if(p)p.hidden=!pa;
+ if(pa){if(!NG.lag){NG.lag=new NGLag({opacity:NG.alfa,zIndex:4,maxZoom:20,attribution:'Nullgrad: DWD ICON via Open-Meteo · Terreng: Terrarium/AWS'});}NG.lag.addTo(kart);ngTekst()}
+ else if(NG.lag)kart.removeLayer(NG.lag)}
+
+// ---------- værstasjoner ----------
+let stLag=null;
+function lagStasjoner(){
+ const S=VAER.data&&VAER.data.stasjoner; if(stLag){kart.removeLayer(stLag);stLag=null}
+ if(!S||!S.length)return;
+ stLag=L.layerGroup();
+ S.forEach(s=>{const t=(s.t||[]).filter(x=>x!=null).slice(-1)[0];
+  const ik=L.divIcon({className:'',html:`<div class="st-ikon ${t==null?'':t<0?'kald':'varm'}">${t==null?(s.sd?.length?'❄':'•'):(t>0?'':'')+String(Math.round(t)).replace('-','−')+'°'}</div>`,iconSize:[30,18],iconAnchor:[15,9]});
+  L.marker([s.lat,s.lon],{icon:ik,title:`${s.navn} (${s.moh??'?'} moh.)`,pmIgnore:true,snapIgnore:true}).on('click',()=>aapneStasjon(s)).addTo(stLag)});
+ const c=document.getElementById('stasjonsvalg'); if(c&&c.checked)stLag.addTo(kart)}
+let stValgt=null,stDager=3;
+function aapneStasjon(s){stValgt=s;document.getElementById('st-navn').textContent=s.navn;
+ document.getElementById('st-info').textContent=`${s.id} · ${s.moh??'?'} moh. · ${(VAER.data.regioner||{})[s.region]||'ukjent region'}`;
+ document.getElementById('st-dialog').hidden=false;tegnStasjon()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('st-dialog').hidden=true});
+document.getElementById('st-lukk').onclick=()=>document.getElementById('st-dialog').hidden=true;
+document.getElementById('st-dialog').onclick=e=>{if(e.target.id==='st-dialog')e.target.hidden=true};
+document.querySelectorAll('.st-faner button').forEach(b=>b.onclick=()=>{stDager=+b.dataset.d;document.querySelectorAll('.st-faner button').forEach(x=>x.classList.toggle('pa',x===b));tegnStasjon()});
+function tegnStasjon(){
+ const s=stValgt;if(!s)return;const T=s.tid.map(tidUTC),slutt=T[T.length-1],start=new Date(slutt-stDager*864e5);
+ const idx=T.map((t,i)=>t>start?i:-1).filter(i=>i>=0);
+ const ser=k=>idx.map(i=>s[k]?s[k][i]:null);
+ const tider=idx.map(i=>T[i]);
+ const W=760,X0=46,X1=W-12;const x=t=>X0+(t-start)/(slutt-start)*(X1-X0);
+ const panel=[];let y0=8;
+ function akse(h,lo,hi,navn,enhet){let g=`<text x="2" y="${y0+10}" font-weight="600">${navn} ${enhet}</text>`;y0+=18;const y0_=y0,y=v=>y0_+h-(v-lo)/(hi-lo||1)*h;
+  const steg=[1,2,5,10,20,50,100].find(s=>(hi-lo)/s<=5)||200;for(let v=Math.ceil(lo/steg)*steg;v<=hi;v+=steg)g+=`<line x1="${X0}" x2="${X1}" y1="${y(v)}" y2="${y(v)}" stroke="#e6e9ee"/><text x="${X0-4}" y="${y(v)+4}" text-anchor="end">${String(v).replace('-','−')}</text>`;return [g,y]}
+ function linje(v,y,farge,stiplet){let d='',ny=true;v.forEach((a,i)=>{if(a==null){ny=true;return}d+=(ny?'M':'L')+x(tider[i]).toFixed(1)+','+y(a).toFixed(1);ny=false});return `<path d="${d}" fill="none" stroke="${farge}" stroke-width="1.8" ${stiplet?'stroke-dasharray="5 3"':''}/>`}
+ const mm=(v,a,b)=>{const f=v.filter(z=>z!=null);return f.length?[Math.min(a,...f),Math.max(b,...f)]:null};
+ let svg='';
+ const t=ser('t');if(t.some(v=>v!=null)){const r=mm(t,0,0);const lo=Math.floor(r[0]-1),hi=Math.ceil(r[1]+1);const [g,y]=akse(110,lo,hi,'Temperatur','°C');svg+=g+`<line x1="${X0}" x2="${X1}" y1="${y(0)}" y2="${y(0)}" stroke="#9aa3b0"/>`+linje(t,y,'#2563eb');y0+=128}
+ const ff=ser('ff'),fg=ser('fg');if(ff.some(v=>v!=null)||fg.some(v=>v!=null)){const r=mm(ff.concat(fg),0,5);const [g,y]=akse(100,0,Math.ceil(r[1]+1),'Vind','m/s');svg+=g+linje(ff,y,'#6d28d9')+linje(fg,y,'#6d28d9',true);y0+=118}
+ const dd=ser('dd');if(dd.some(v=>v!=null)){let g=`<text x="2" y="${y0+10}" font-weight="600">Vind fra</text>`;y0+=18;const h=70,y0_=y0,y=v=>y0_+h-(v/360)*h;['N','Ø','S','V','N'].forEach((n,i)=>g+=`<text x="${X0-4}" y="${y(i*90)+4}" text-anchor="end">${n}</text><line x1="${X0}" x2="${X1}" y1="${y(i*90)}" y2="${y(i*90)}" stroke="#eef1f4"/>`);
+  dd.forEach((v,i)=>{if(v!=null)g+=`<circle cx="${x(tider[i]).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2" fill="#6d28d9"/>`});svg+=g;y0+=88}
+ const rr=ser('rr');if(rr.some(v=>v!=null&&v>0)){const hi=Math.max(1,...rr.filter(v=>v!=null));const [g,y]=akse(70,0,Math.ceil(hi),'Nedbør','mm/t');const bw=Math.max(1,(X1-X0)/(stDager*24)-1);svg+=g;rr.forEach((v,i)=>{if(v)svg+=`<rect x="${(x(tider[i])-bw/2).toFixed(1)}" y="${y(v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(y(0)-y(v)).toFixed(1)}" fill="#0ea5e9"/>`});y0+=88}
+ const sd=ser('sd');if(sd.some(v=>v!=null)){const r=mm(sd,0,10);const [g,y]=akse(70,Math.max(0,Math.floor(r[0]-5)),Math.ceil(r[1]+5),'Snødybde','cm');svg+=g+linje(sd,y,'#0f766e');y0+=88}
+ // tidsakse
+ let ax='';for(let d=new Date(start);d<=slutt;d=new Date(+d+36e5)){const o=new Date(d.toLocaleString('en-US',{timeZone:'Europe/Oslo'}));const time=o.getHours();
+  if(stDager===1?time%3===0:time===0){ax+=`<line x1="${x(d)}" x2="${x(d)}" y1="4" y2="${y0}" stroke="#eef1f4"/><text x="${x(d)}" y="${y0+14}" text-anchor="middle">${stDager===1?String(time).padStart(2,'0'):o.getDate()+'.'+(o.getMonth()+1)+'.'}</text>`}}
+ document.getElementById('st-graf').innerHTML=`<svg class="st-graf" viewBox="0 0 ${W} ${y0+22}" width="100%">${ax}${svg}</svg>`+
+  (fg.some(v=>v!=null)?'<div class="st-kilde">Heltrukken: middelvind. Stiplet: vindkast siste time.</div>':'');
+ const kol=[['t','°C'],['ff','m/s'],['fg','kast'],['dd','fra °'],['rr','mm'],['sd','cm']].filter(([k])=>s[k]);
+ let tb=`<table class="st-tabell"><tr><th>Tid</th>${kol.map(([k,e])=>`<th>${e}</th>`).join('')}</tr>`;
+ idx.slice().reverse().forEach(i=>{tb+=`<tr><td>${vesc(OSLO_FMT.format(T[i]))}</td>${kol.map(([k])=>`<td>${s[k][i]==null?'':vesc(String(s[k][i]).replace('.',','))}</td>`).join('')}</tr>`});
+ document.getElementById('st-tabell').innerHTML=tb+'</table>'}
+
+// ---------- kartlag-valg ----------
+document.getElementById('nullgradvalg').onchange=e=>settNG(e.target.checked);
+document.getElementById('stasjonsvalg').onchange=e=>{if(!stLag)return;e.target.checked?stLag.addTo(kart):kart.removeLayer(stLag)};
+
+let startSide='oversikt';try{startSide=localStorage.getItem('skiruter.side')||'oversikt'}catch(e){}
+if(location.hash&&location.hash.length>1)startSide='kart';
+visSide(startSide);
+hentVaer(false);
 </script></body></html>
