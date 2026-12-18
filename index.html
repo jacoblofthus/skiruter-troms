@@ -999,6 +999,8 @@ html,body{margin:0;height:100%;font:14px/1.4 system-ui,"Segoe UI",Roboto,Arial,s
 <div class="felt" hidden><div class="chips" data-f="topp"></div></div>
  <div class="felt"><label>Snøskredregion</label><div class="chips" data-f="omrade" id="omradechips"></div></div>
  <div class="felt"><label>Lengde start–topp</label><div class="chips" data-f="lengde"><button data-v="0-3">Under 3 km</button><button data-v="3-6">3–6 km</button><button data-v="6-999">Over 6 km</button></div></div>
+ <div class="felt"><label>Høydemeter</label><div class="chips" data-f="hm"><button data-v="0-800">Under 800 m</button><button data-v="800-1100">800–1100 m</button><button data-v="1100-1400">1100–1400 m</button><button data-v="1400-9999">Over 1400 m</button></div></div>
+ <div class="felt"><label>Estimert tid tur–retur</label><div class="chips" data-f="tid"><button data-v="0-4">Under 4 t</button><button data-v="4-5">4–5 t</button><button data-v="5-6">5–6 t</button><button data-v="6-99">Over 6 t</button></div></div>
  <div class="felt"><label>Visning</label><div class="chips" data-f="varianter"><button data-v="skjul">Skjul alternative nedkjøringer</button><button data-v="navnlos">Skjul ruter uten navn</button></div></div>
  <div class="chips"><button id="nullstill">Nullstill</button></div></div>
 
@@ -1018,6 +1020,7 @@ html,body{margin:0;height:100%;font:14px/1.4 system-ui,"Segoe UI",Roboto,Arial,s
  <p>Linjene er bearbeidet: nesten parallelle spor innenfor ca. 100 m er slått sammen til én trasé. Hver tur er én sammenhengende linje fra startpunkt til topp, og samme linje brukes opp og ned. Turer til samme topp fra ulike startpunkt er egne turer. Der turer deler trasé, ligger linjene oppå hverandre.</p>
  <p>Stiplede linjer er alternative nedkjøringer fra toppen, lagt inn som egne objekter. Når en tur velges, vises nedkjøringene fra samme topp i oransje.</p>
  <p>Topphøyde (der Fri Flyt ikke oppgir den), høydemeter og fallhøyde er beregnet fra Kartverkets høydemodell (DTM).</p>
+ <p>Estimert tid tur–retur er et grovt anslag uten pauser: oppstigning med 4 «innsatskilometer» i timen, der innsatskilometer = km + høydemeter/100 (SAC-metoden), og nedkjøring med 25 % av oppstigningstiden. Spor, føre, vær og form kan gi store avvik.</p>
  <p>Rutedata og turbeskrivelser © Fri Flyt.</p>
  <p>Blyant-knappen til venstre åpner redigering: tegn nye linjer, flytt punkter, slå sammen eller slett linjer og ruter. Eksport gir GeoJSON eller GPX med endringene.</p>
  <p>Rutene sier ingenting om skredfare. Sjekk varsom.no før tur.</p>
@@ -1029,7 +1032,7 @@ html,body{margin:0;height:100%;font:14px/1.4 system-ui,"Segoe UI",Roboto,Arial,s
  <div><i style="background:#ff5500"></i>40–45°</div><div><i style="background:#e60000"></i>45–50°</div><div><i style="background:#730000"></i>&gt; 50°</div>
  <small>Kilde: NVE</small></div>
 <div id="kort" hidden><button class="lukk" id="kortlukk">×</button><h3 id="k-navn"></h3><div class="omr" id="k-omr"></div>
- <div class="tall"><div id="k-toppd"><b id="k-topp"></b>Topp</div><div id="k-hmd"><b id="k-hm"></b><span id="k-hml">Høydemeter</span></div><div><b id="k-lengde"></b><span id="k-ll">Start–topp</span></div><div id="k-vard"><b id="k-var"></b>Alt. nedkjøringer</div></div>
+ <div class="tall"><div id="k-toppd"><b id="k-topp"></b>Topp</div><div id="k-hmd"><b id="k-hm"></b><span id="k-hml">Høydemeter</span></div><div><b id="k-lengde"></b><span id="k-ll">Start–topp</span></div><div id="k-tidd"><b id="k-tid"></b>Est. tid</div><div id="k-vard"><b id="k-var"></b>Alt. nedkjøringer</div></div>
  <p class="merknad"><a id="k-url" href="#" target="_blank" rel="noopener">Turbeskrivelse hos Fri Flyt ↗</a><span id="k-ingen">Ingen turbeskrivelse koblet til ruta.</span><span id="k-andre"></span></p></div>
 
 <script>/* @preserve
@@ -1139,6 +1142,7 @@ function oppdaterKort(){const r=valgt&&T[valgt]; if(!r||r.slettet)return;
  document.getElementById('k-topp').textContent=r.topp?r.topp+' moh.':'–';
  document.getElementById('k-lengde').textContent=r.lengde_km.toLocaleString('nb-NO')+' km';
   document.getElementById('k-hmd').hidden=!r.hm; document.getElementById('k-hm').textContent=r.hm?r.hm+' m':'–';
+ const t=ned?null:tid(r); document.getElementById('k-tidd').hidden=t===null; document.getElementById('k-tid').textContent=t===null?'':'ca. '+fmtTid(t);
 }
 function fravelg(){ferdigPunkter(true);slaaModus=false;splittModus=false;valgtL=null;if(valgt){farge(valgt,BLA);relaterte(valgt,false)}valgt=null;document.getElementById('kort').hidden=true;oppdaterRed();history.replaceState(null,'',location.pathname)}
 kart.on('click',()=>{if(kart.pm.globalDrawModeEnabled()||punktLag)return;if(slaaModus||splittModus){slaaModus=false;splittModus=false;oppdaterRed();return}fravelg()});
@@ -1170,12 +1174,23 @@ function sok(){const q=sf.value.trim().toLowerCase();treff.innerHTML='';
 sf.oninput=sok;
 
 // filter
-const F={lengde:new Set(),topp:new Set(),omrade:new Set(),varianter:new Set()};
+const F={lengde:new Set(),hm:new Set(),tid:new Set(),topp:new Set(),omrade:new Set(),varianter:new Set()};
 const omrchips=document.getElementById('omradechips');
 [...new Set(RUTER.map(r=>r.omrade))].sort((a,b)=>a.localeCompare(b,'nb')).forEach(o=>{const b=document.createElement('button');b.dataset.v=o;b.textContent=o;omrchips.appendChild(b)});
 const iInt=(v,x)=>{const [a,b]=v.split('-').map(Number);return x>=a&&x<b};
+// estimert tid tur–retur (timer): oppstigning etter SAC sine «Leistungskilometer» (km + hm/100) med 4 per time,
+// pluss 25 % av oppstigningstiden for nedkjøring. Uten pauser.
+function tid(r){if(!r.hm||!r.lengde_km)return null;return (r.lengde_km+r.hm/100)/4*1.25}
+function fmtTid(t){const m=Math.round(t*4)*15;return Math.floor(m/60)+' t'+(m%60?' '+(m%60)+' min':'')}
+function hmTidOk(r){
+ if(F.hm.size&&!(r.hm&&[...F.hm].some(v=>iInt(v,r.hm))))return false;
+ if(F.tid.size){const t=tid(r);if(t===null||![...F.tid].some(v=>iInt(v,t)))return false}
+ return true}
 function synlig(r){
  if(red&&r.id===valgt)return true;
+ if(F.hm.size||F.tid.size){
+  if(r.type==='ned'){const tt=(r.turer||[]).map(i=>T[i]).filter(t=>t&&!t.slettet);if(tt.length&&!tt.some(hmTidOk))return false}
+  else if(!hmTidOk(r))return false}
  if(F.lengde.size&&![...F.lengde].some(v=>iInt(v,r.lengde_km)))return false;
  if(F.topp.size&&!(r.topp&&[...F.topp].some(v=>iInt(v,r.topp))))return false;
  if(F.omrade.size&&!F.omrade.has(r.omrade))return false; if(F.varianter.has('skjul')&&r.type==='ned')return false; if(F.varianter.has('navnlos')&&!r.url&&r.kilde!=='egen')return false; return true}
